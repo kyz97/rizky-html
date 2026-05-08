@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Sederhana</title>
+ <!-- judul/teks yang akan tampil ditab browser --> 
+  <style> 
+  /* css */
+    body { /*untuk bagian dalam body*/
+      font-family: Arial, sans-serif; /*seluruh font text yang didalam body*/
+      margin: 0; /*hapus jarak default browser*/
+      background: #88e9f8; /*warna backgrounnd*/
+    }
+    header { /*untuk bagian kepala*/
+      background: #333;
+      color: white;
+      padding: 15px; /*jarak dalam elemen*/
+      text-align: center; /*posisi text ditengah*/
+    }
+    nav { /*menu navigasi*/
+      background: hsl(0, 0%, 33%); /*warna background*/
+      padding: 10px; /*jarak dalam elemen*/
+      text-align: center; /*posisi text ditengah*/
+    }
+    nav a {
+      color: white;
+      margin: 0 10px; /*hapus jarak default browser*/
+      text-decoration: none; /*menghapus dekorasi/garis dibawah link text*/
+    }
+    nav a:hover { /*memberi dekorasi/garis dibawah link text*/
+      text-decoration: underline; /*memberi dekorasi/garis dibawah link text*/
+    }
+    main {
+      padding: 20px; /*jarak dalam elemen*/
+    }
+    section { /*pembagian konten*/
+      margin-bottom: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px; /*sudut melengkung*/
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); /*efek bayangan*/
+    }
+    footer { /*bagian bawah web*/
+      background: #333;
+      color: white;
+      text-align: center; /*posisi text ditengah*/
+      padding: 10px;
+      position: fixed; /*footer nempel dibawah layar*/
+      bottom: 0; 
+      width: 100%; /*agar footer memenuhi lebar layar*/
+    }
+    button { /*tempat klik*/
+      padding: 10px 15px;
+      background: #454242;
+      color: white;
+      border: none; /*hapus border default*/
+      border-radius: 5px; 
+      cursor: pointer; /*ubah cursor saat hover*/
+    }
+  </style> 
+</head>
+<body> 
+
+<header> 
+  <h1>Website Satu File</h1>   <!--ukuran judul besar--> 
+  <p>HTML + CSS + JavaScript dalam satu file</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="home">
+    <h2>Home</h2>
+    <p>Ini adalah halaman utama website sederhana.</p>
+    <button onclick="tampilkanPesan()">Klik Saya</button>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Website ini dibuat dalam satu file menggunakan HTML, CSS, dan JavaScript.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form onsubmit="kirimForm(event)">
+      <label>Nama:</label><br> <!--kolom isian required berarti wajid diisi-->
+      <input type="text" id="nama" required><br><br>
+
+      <label>Email:</label><br>
+      <input type="email" required><br><br>
+
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+</main>
+
+<footer> <!--bagian bawah web-->
+  <p>&copy; 2026 Website Sederhana</p>
+</footer>
+
+<script> 
+  function tampilkanPesan() {
+    alert("Halo! Ini JavaScript dalam satu file.");
+  }
+
+  function kirimForm(event) {
+    event.preventDefault();
+    const nama = document.getElementById("nama").value;
+    alert("Terima kasih, " + nama + "! Pesan Anda terkirim.");
+  }
+</script>
+
+</body>
+</html>
